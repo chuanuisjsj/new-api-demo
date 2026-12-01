@@ -21,8 +21,9 @@ services:
 databases:
   - name: new-api-db
     plan: free
-        region: singapore
+    region: singapore
     postgresMajorVersion: "16"
+
 
 
 
