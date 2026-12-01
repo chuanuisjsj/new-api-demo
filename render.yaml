@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: new-api-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/status
+    envVars:
+      - key: TZ
+        value: Asia/Shanghai
+      - key: SQL_DSN
+        fromDatabase:
+          name: new-api-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ERROR_LOG_ENABLED
+        value: "true"
+databases:
+  - name: new-api-db
+    plan: free
+    postgresMajorVersion: "16"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
